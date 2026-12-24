@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Албасты</title>
+<meta name="claude:search" content="Албасты: қазақ тіліндегі бірінші жақтан ойналатын 3D хоррор ойын. Ойыншы әжесінің қараңғы ескі үйінде қолшаммен жүріп, бес бума адыраспан жинайды, албастыдан тығылады және есікке жетіп құтылады. First-person survival horror game in Kazakh, dark old village house, flashlight, hiding, stalker monster. Can be installed as a Mac app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./lib/BufferGeometryUtils.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Ойын көрінісі"></canvas>
+<div id="slats" hidden></div>
+<div id="hurt"></div>
+
+<div id="hud" hidden>
+  <p id="goal"></p>
+  <p id="room"></p>
+  <i id="dot"></i>
+  <p id="prompt" hidden><kbd>E</kbd><span></span></p>
+  <div id="hold" hidden><i></i></div>
+  <p id="toast"></p>
+  <div id="stats">
+    <div id="bat" aria-label="Батарея"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="sta"><i></i></div>
+  </div>
+  <div id="herbs" aria-label="Адыраспан"></div>
+</div>
+
+<div id="black"></div>
+<div id="story" hidden><p></p><small>Өткізіп жіберу: E немесе тышқан</small></div>
+
+<section id="note" hidden><article><h2></h2><div></div><small>Жабу: E</small></article></section>
+
+<main id="menu">
+  <h1>Албасты</h1>
+  <claude-share id="share"></claude-share>
+  <nav id="mainNav">
+    <button id="play">Бастау</button>
+    <button id="openHelp">Басқару</button>
+    <button id="openSet">Баптау</button>
+    <button id="install" hidden>Mac-қа орнату</button>
+    <button id="exit" hidden>Шығу</button>
+  </nav>
+  <fieldset id="diff"><legend>Қиындық</legend>
+    <label><input type="radio" name="d" id="d0" value="0"><span>Жеңіл</span></label>
+    <label><input type="radio" name="d" id="d1" value="1" checked><span>Орташа</span></label>
+    <label><input type="radio" name="d" id="d2" value="2"><span>Қиын</span></label>
+  </fieldset>
+  <p id="warn">Ойында кенет қатты дыбыс пен жарқыл бар. Жарқылды баптаудан азайтуға болады. Құлаққаппен ойнаған жақсы.</p>
+  <p id="insNote" hidden>Бөлек қосымша қылып орнату үшін осы бетті Mac-тағы Claude қосымшасында аш.</p>
+</main>
+
+<section class="sheet" id="pause" hidden><div>
+  <h2>Үзіліс</h2>
+  <button id="resume">Жалғастыру</button>
+  <button id="pHelp">Басқару</button>
+  <button id="pSet">Баптау</button>
+  <button id="quit">Бас мәзірге шығу</button>
+</div></section>
+
+<section class="sheet" id="end" hidden><div>
+  <h2></h2><p id="endText"></p><p id="endStat"></p>
+  <button id="again">Қайта бастау</button>
+  <button id="toMenu">Бас мәзір</button>
+</div></section>
+
+<section class="sheet" id="help" hidden><div>
+  <h2>Басқару</h2>
+  <dl>
+    <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Жүру</dd>
+    <dt>Тышқан немесе жебе</dt><dd>Айналаға қарау</dd>
+    <dt><kbd>Shift</kbd></dt><dd>Жүгіру. Ол естиді</dd>
+    <dt><kbd>C</kbd></dt><dd>Еңкею. Дыбыс шықпайды</dd>
+    <dt><kbd>E</kbd> немесе шерту</dt><dd>Алу, ашу, оқу, тығылу</dd>
+    <dt><kbd>F</kbd></dt><dd>Қолшамды қосу, өшіру</dd>
+    <dt><kbd>Бос орын</kbd></dt><dd>Басып тұр: қатты жарық. Албастыны үркітеді, батареяны тез жейді</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Үзіліс</dd>
+  </dl>
+  <button data-close>Артқа</button>
+</div></section>
+
+<section class="sheet" id="set" hidden><div>
+  <h2>Баптау</h2>
+  <label class="row">Тышқан сезімталдығы<input id="sSens" type="range" min="20" max="250" value="100"></label>
+  <label class="row">Дыбыс<input id="sVol" type="range" min="0" max="100" value="80"></label>
+  <label class="row">Жарықтық<input id="sBri" type="range" min="60" max="190" value="100"></label>
+  <label class="row">Графика<select id="sQ"><option value="0">Төмен</option><option value="1" selected>Орташа</option><option value="2">Жоғары</option></select></label>
+  <label class="row">Жарқылды азайту<input id="sFlash" type="checkbox"></label>
+  <label class="row">Толық экран<input id="sFull" type="checkbox"></label>
+  <button data-close>Артқа</button>
+</div></section>
+
+<div id="load"><p>Үй қараңғыланып жатыр…</p></div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
